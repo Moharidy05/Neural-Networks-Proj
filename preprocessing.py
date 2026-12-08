@@ -1,9 +1,3 @@
-"""Preprocessing, EDA, stratified split, and PyTorch loaders for the scene data.
-
-Run from the project root with:  python preprocessing.py
-The script reads Data/labels.csv and Data/data/, then writes cleaned split CSVs
-and EDA figures to Data/preprocessing_outputs/.
-"""
 
 from __future__ import annotations
 
@@ -44,11 +38,7 @@ CLASS_TO_INDEX = {name: index for index, name in enumerate(CLASS_NAMES)}
 
 
 def load_and_clean_labels(labels_csv: Path, image_dir: Path) -> tuple[pd.DataFrame, dict[str, int]]:
-    """Clean label rows and discard records whose image is absent or unreadable.
-
-    This happens before splitting so that the train/validation manifests are
-    generated only from usable, labeled examples.
-    """
+  
     frame = pd.read_csv(labels_csv, dtype={"image_id": "string", "label": "string"})
     required = {"image_id", "label"}
     missing_columns = required - set(frame.columns)
@@ -93,7 +83,7 @@ def load_and_clean_labels(labels_csv: Path, image_dir: Path) -> tuple[pd.DataFra
 
 
 def create_eda(frame: pd.DataFrame, image_dir: Path, output_dir: Path) -> None:
-    """Write class-count/proportion and per-class example figures."""
+
     output_dir.mkdir(parents=True, exist_ok=True)
     counts = frame["label"].value_counts().reindex(CLASS_NAMES, fill_value=0)
     percentages = counts / counts.sum() * 100
@@ -115,7 +105,7 @@ def create_eda(frame: pd.DataFrame, image_dir: Path, output_dir: Path) -> None:
     fig.savefig(output_dir / "eda_class_distribution.png", dpi=160)
     plt.close(fig)
 
-    # A reproducible example from every class gives a quick visual class check.
+   
     rng = random.Random(42)
     fig, axes = plt.subplots(3, 4, figsize=(12, 9))
     for ax, class_name in zip(axes.flat, CLASS_NAMES):
@@ -133,8 +123,7 @@ def create_eda(frame: pd.DataFrame, image_dir: Path, output_dir: Path) -> None:
 
 
 class SceneDataset(Dataset):
-    """Lazily load RGB images and return image tensors with integer labels."""
-
+   
     def __init__(self, frame: pd.DataFrame, image_dir: Path, augment: bool = False):
         self.frame = frame.reset_index(drop=True)
         self.image_dir = image_dir
@@ -149,7 +138,7 @@ class SceneDataset(Dataset):
             image = ImageOps.exif_transpose(source).convert("RGB")
 
         if self.augment:
-            # Right-angle rotations and flips are suitable for overhead views.
+            
             if random.random() < 0.5:
                 image = image.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
             if random.random() < 0.5:
@@ -170,7 +159,7 @@ def make_dataloaders(
     batch_size: int = 32,
     num_workers: int = 0,
 ) -> tuple[DataLoader, DataLoader]:
-    """Create loaders; augmentation is applied only to the training dataset."""
+   
     train_dataset = SceneDataset(train_frame, image_dir, augment=True)
     validation_dataset = SceneDataset(validation_frame, image_dir, augment=False)
     common = {
