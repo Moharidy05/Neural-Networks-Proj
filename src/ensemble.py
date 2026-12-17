@@ -22,7 +22,6 @@ from predict import save_submission
 def discover_models(n_val: int, n_test: int):
     candidates = [
         ("model1_baseline", "from_scratch", FROM_SCRATCH_DIR / "model1_baseline"),
-        ("model1_resse", "from_scratch", FROM_SCRATCH_DIR / "model1_resse"),
         ("model2_multiscale", "from_scratch", FROM_SCRATCH_DIR / "model2_multiscale"),
         ("model3_densenet", "from_scratch", FROM_SCRATCH_DIR / "model3_densenet"),
         ("model4_convmixer", "from_scratch", FROM_SCRATCH_DIR / "model4_convmixer"),

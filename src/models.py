@@ -38,86 +38,6 @@ class SEBlock(nn.Module):
         return x * w
 
 
-# residual block with channel attention
-class CustomResSEBlock(nn.Module):
-    def __init__(self, in_ch: int, out_ch: int, stride: int = 1, dropout: float = 0.0):
-        super().__init__()
-        self.conv1 = nn.Conv2d(in_ch, out_ch, kernel_size=3, stride=stride, padding=1, bias=False)
-        self.bn1 = nn.BatchNorm2d(out_ch)
-        self.act = nn.SiLU(inplace=True)
-        self.drop = nn.Dropout2d(dropout) if dropout > 0 else nn.Identity()
-        self.conv2 = nn.Conv2d(out_ch, out_ch, kernel_size=3, stride=1, padding=1, bias=False)
-        self.bn2 = nn.BatchNorm2d(out_ch)
-        self.se = SEBlock(out_ch, reduction=8)
-
-        if stride != 1 or in_ch != out_ch:
-            self.shortcut = nn.Sequential(
-                nn.Conv2d(in_ch, out_ch, kernel_size=1, stride=stride, bias=False),
-                nn.BatchNorm2d(out_ch),
-            )
-        else:
-            self.shortcut = nn.Identity()
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        identity = self.shortcut(x)
-        out = self.act(self.bn1(self.conv1(x)))
-        out = self.drop(out)
-        out = self.bn2(self.conv2(out))
-        out = self.se(out)
-        return self.act(out + identity)
-
-
-# model 1: residual se-cnn with dual pooling
-class CustomResidualSE_CNN(nn.Module):
-    def __init__(self, num_classes: int = 11):
-        super().__init__()
-        self.stem = nn.Sequential(
-            nn.Conv2d(3, 48, kernel_size=3, stride=2, padding=1, bias=False),
-            nn.BatchNorm2d(48),
-            nn.SiLU(inplace=True),
-            nn.Conv2d(48, 64, kernel_size=3, stride=1, padding=1, bias=False),
-            nn.BatchNorm2d(64),
-            nn.SiLU(inplace=True),
-        )
-        self.stage1 = nn.Sequential(
-            CustomResSEBlock(64, 64, stride=1),
-            CustomResSEBlock(64, 64, stride=1),
-        )
-        self.stage2 = nn.Sequential(
-            CustomResSEBlock(64, 128, stride=2, dropout=0.05),
-            CustomResSEBlock(128, 128, stride=1),
-        )
-        self.stage3 = nn.Sequential(
-            CustomResSEBlock(128, 256, stride=2, dropout=0.10),
-            CustomResSEBlock(256, 256, stride=1),
-        )
-        self.stage4 = nn.Sequential(
-            CustomResSEBlock(256, 512, stride=2, dropout=0.15),
-            CustomResSEBlock(512, 512, stride=1),
-        )
-        self.avg_pool = nn.AdaptiveAvgPool2d(1)
-        self.max_pool = nn.AdaptiveMaxPool2d(1)
-        self.head = nn.Sequential(
-            nn.Flatten(),
-            nn.LayerNorm(1024),
-            nn.Dropout(0.35),
-            nn.Linear(1024, 256),
-            nn.SiLU(inplace=True),
-            nn.Dropout(0.2),
-            nn.Linear(256, num_classes),
-        )
-        init_weights(self)
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        x = self.stem(x)
-        x = self.stage1(x)
-        x = self.stage2(x)
-        x = self.stage3(x)
-        x = self.stage4(x)
-        feat = torch.cat([self.avg_pool(x), self.max_pool(x)], dim=1)
-        return self.head(feat)
-
-
 # parallel 1x1, 3x3, dilated 3x3 (d=2), and avgpool branches with residual skip
 class MultiScaleBlock(nn.Module):
     def __init__(self, in_ch: int, branch_ch: int, dropout: float = 0.0):
@@ -381,7 +301,6 @@ class CustomConvMixerAttentionNet(nn.Module):
 
 def build_model(model_name: str, num_classes: int = 11) -> nn.Module:
     registry = {
-        "model1_resse": CustomResidualSE_CNN,
         "model2_multiscale": MultiScaleInceptionAerialNet,
         "model3_densenet": CustomDenseAerialNet,
         "model4_convmixer": CustomConvMixerAttentionNet,

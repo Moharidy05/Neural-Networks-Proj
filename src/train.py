@@ -397,7 +397,7 @@ if __name__ == "__main__":
         "--model",
         type=str,
         default="all",
-        choices=["all", "model1_resse", "model2_multiscale", "model3_densenet", "model4_convmixer"],
+        choices=["all", "model2_multiscale", "model3_densenet", "model4_convmixer"],
     )
     parser.add_argument("--epochs", type=int, default=EPOCHS)
     parser.add_argument("--batch-size", type=int, default=BATCH_SIZE)
@@ -409,7 +409,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     models_to_run = (
-        ["model1_resse", "model2_multiscale", "model3_densenet", "model4_convmixer"]
+        ["model2_multiscale", "model3_densenet", "model4_convmixer"]
         if args.model == "all"
         else [args.model]
     )

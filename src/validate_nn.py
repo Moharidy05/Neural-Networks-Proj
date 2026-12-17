@@ -43,7 +43,6 @@ EXPECTED_CLASSES = [
 
 MODEL_SPECS = [
     ("model1_baseline", "from_scratch", FROM_SCRATCH_DIR / "model1_baseline"),
-    ("model1_resse", "from_scratch", FROM_SCRATCH_DIR / "model1_resse"),
     ("model2_multiscale", "from_scratch", FROM_SCRATCH_DIR / "model2_multiscale"),
     ("model3_densenet", "from_scratch", FROM_SCRATCH_DIR / "model3_densenet"),
     ("model4_convmixer", "from_scratch", FROM_SCRATCH_DIR / "model4_convmixer"),
@@ -182,8 +181,8 @@ def main() -> int:
     hc = ens.get("hard_classes", {})
     hc_ok = bool(hc) and ens.get("ensemble_val_acc", 0.0) > max(ens.get("single_val_accs", {0: 0}).values())
     hc_msg = (
-        f"5-model from-scratch ensemble={ens.get('from_scratch_only_val_acc', 0)*100:.2f}%, "
-        f"6-model ensemble={ens.get('ensemble_val_acc', 0)*100:.2f}% | "
+        f"4-model from-scratch ensemble={ens.get('from_scratch_only_val_acc', 0)*100:.2f}%, "
+        f"5-model ensemble={ens.get('ensemble_val_acc', 0)*100:.2f}% | "
         f"medium_res F1={hc.get('medium_residential', {}).get('f1-score', 0):.4f}, "
         f"dense_res F1={hc.get('dense_residential', {}).get('f1-score', 0):.4f}, "
         f"river F1={hc.get('river', {}).get('f1-score', 0):.4f}"
@@ -230,11 +229,11 @@ def main() -> int:
         )
     if ens:
         lines.append(
-            f"| `[NN]` | `ensemble (5 from-scratch)` | from_scratch_only | - | - | "
+            f"| `[NN]` | `ensemble (4 from-scratch)` | from_scratch_only | - | - | "
             f"**{ens['from_scratch_only_val_acc']*100:.2f}%** | - | - | - |"
         )
         lines.append(
-            f"| `[NN]` | `ensemble (6 full blend)` | calibrated_blend | - | - | "
+            f"| `[NN]` | `ensemble (5 full blend)` | calibrated_blend | - | - | "
             f"**{ens['ensemble_val_acc']*100:.2f}%** | **{hc['medium_residential']['f1-score']:.4f}** | "
             f"**{hc['dense_residential']['f1-score']:.4f}** | **{hc['river']['f1-score']:.4f}** |"
         )

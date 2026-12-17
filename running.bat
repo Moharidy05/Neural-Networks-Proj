@@ -69,7 +69,7 @@ if not exist "Data\preprocessing_outputs\train.csv" (
 )
 
 rem step 2: train missing custom models (or all when --train is passed)
-for %%M in (model1_resse model2_multiscale model3_densenet model4_convmixer) do (
+for %%M in (model2_multiscale model3_densenet model4_convmixer) do (
     if "!FORCE_TRAIN!"=="1" (
         echo [NN] Training %%M ...
         "!PY_EXE!" src\train.py --model %%M --epochs 60 --batch-size 32 --grad-accum 2
@@ -92,7 +92,7 @@ for %%M in (model1_resse model2_multiscale model3_densenet model4_convmixer) do 
 )
 
 rem step 3: run 8-view d4 tta inference for any missing predictions (or when --predict/--train)
-for %%M in (model1_resse model2_multiscale model3_densenet model4_convmixer) do (
+for %%M in (model2_multiscale model3_densenet model4_convmixer) do (
     set "NEED_PRED=0"
     if "!FORCE_TRAIN!"=="1" set "NEED_PRED=1"
     if "!FORCE_PREDICT!"=="1" set "NEED_PRED=1"

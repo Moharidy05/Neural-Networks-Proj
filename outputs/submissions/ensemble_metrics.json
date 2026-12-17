@@ -1,7 +1,6 @@
 {
   "models": [
     "model1_baseline",
-    "model1_resse",
     "model2_multiscale",
     "model3_densenet",
     "model4_convmixer",
@@ -12,33 +11,29 @@
     "from_scratch",
     "from_scratch",
     "from_scratch",
-    "from_scratch",
     "transfer_learning"
   ],
   "single_val_accs": {
     "model1_baseline": 0.9804006968641115,
-    "model1_resse": 0.9821428571428571,
     "model2_multiscale": 0.9777874564459931,
     "model3_densenet": 0.9834494773519163,
     "model4_convmixer": 0.9817073170731707,
     "resnet50": 0.9869337979094077
   },
   "weights": {
-    "model1_baseline": 0.06761786375461884,
-    "model1_resse": 0.0030621398109644603,
-    "model2_multiscale": 0.19271684495850616,
-    "model3_densenet": 0.3110728775879028,
-    "model4_convmixer": 0.21561069871589103,
-    "resnet50": 0.20991957517211682
+    "model1_baseline": 0.008343939008407734,
+    "model2_multiscale": 0.1985415564926067,
+    "model3_densenet": 0.33622430070903103,
+    "model4_convmixer": 0.21762522659352337,
+    "resnet50": 0.23926497719643103
   },
   "ensemble_val_acc": 0.9886759581881533,
   "from_scratch_only_val_acc": 0.9869337979094077,
   "from_scratch_only_weights": {
-    "model1_baseline": 0.11678206309832764,
-    "model1_resse": 0.2518577011714393,
-    "model2_multiscale": 0.122228920504873,
-    "model3_densenet": 0.17676384047267021,
-    "model4_convmixer": 0.33236747475268996
+    "model1_baseline": 0.08394213502521623,
+    "model2_multiscale": 0.28413459652207557,
+    "model3_densenet": 0.2979450851506993,
+    "model4_convmixer": 0.3339781833020089
   },
   "hard_classes": {
     "medium_residential": {
@@ -159,9 +154,9 @@
     "dense_residential": 101,
     "medium_residential": 101,
     "sparse_residential": 100,
-    "forest": 99,
+    "forest": 98,
     "parking_lot": 100,
-    "river": 97,
+    "river": 98,
     "storage_tanks": 101,
     "harbor": 99,
     "farmland": 102

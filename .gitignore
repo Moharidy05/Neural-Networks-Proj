@@ -5,7 +5,7 @@ test/
 *.jpg
 *.jpeg
 *.png
-
+Friends_code_and_models/
 # keep lightweight training curves, confusion matrices, and eda plots
 !outputs/plots/
 !outputs/plots/*.png
@@ -39,3 +39,4 @@ Thumbs.db
 # local agent config and planning docs
 .agents/
 Time Plan for the 3 Projects.pdf
+Friends_code_and_models/
