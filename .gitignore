@@ -35,3 +35,7 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 Thumbs.db
+
+# local agent config and planning docs
+.agents/
+Time Plan for the 3 Projects.pdf
