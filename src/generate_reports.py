@@ -535,7 +535,6 @@ def main():
     for name, folder in available:
         build_model_handoff_pdf(name, folder)
     build_final_documentation_pdf(available, OUTPUT_REPORTS_DIR / "final_project_documentation.pdf")
-    build_final_documentation_pdf(available, ROOT_DIR / "docs" / "final_project_report.pdf")
     build_cover_letter(available)
 
 

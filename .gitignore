@@ -9,9 +9,6 @@ Friends_code_and_models/
 # keep lightweight training curves, confusion matrices, and eda plots
 !outputs/plots/
 !outputs/plots/*.png
-!outputs/figures/
-!outputs/figures/eda/
-!outputs/figures/eda/*.png
 !models/**/confusion_matrix.png
 !models/**/curves.png
 
@@ -38,5 +35,7 @@ Thumbs.db
 
 # local agent config and planning docs
 .agents/
+md/ai_agent_instructions.md
+md/ai_agent_skills.md
 Time Plan for the 3 Projects.pdf
 Friends_code_and_models/
