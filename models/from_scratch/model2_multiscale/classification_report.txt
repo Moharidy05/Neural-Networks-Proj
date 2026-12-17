@@ -1,0 +1,17 @@
+                    precision    recall  f1-score   support
+
+    baseball_field     0.9946    0.9946    0.9946       184
+             beach     0.9865    1.0000    0.9932       220
+ dense_residential     0.9427    0.9640    0.9532       222
+medium_residential     0.9683    0.9242    0.9457       198
+sparse_residential     0.9846    0.9600    0.9722       200
+            forest     0.9639    0.9842    0.9740       190
+       parking_lot     1.0000    1.0000    1.0000       218
+             river     0.9682    0.9595    0.9638       222
+     storage_tanks     1.0000    0.9953    0.9976       212
+            harbor     0.9815    0.9815    0.9815       216
+          farmland     0.9680    0.9907    0.9792       214
+
+          accuracy                         0.9778      2296
+         macro avg     0.9780    0.9776    0.9777      2296
+      weighted avg     0.9779    0.9778    0.9777      2296

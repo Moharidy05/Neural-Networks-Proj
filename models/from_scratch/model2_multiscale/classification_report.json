@@ -1,0 +1,81 @@
+{
+  "baseball_field": {
+    "precision": 0.9945652173913043,
+    "recall": 0.9945652173913043,
+    "f1-score": 0.9945652173913043,
+    "support": 184.0
+  },
+  "beach": {
+    "precision": 0.9865470852017937,
+    "recall": 1.0,
+    "f1-score": 0.9932279909706546,
+    "support": 220.0
+  },
+  "dense_residential": {
+    "precision": 0.9427312775330396,
+    "recall": 0.963963963963964,
+    "f1-score": 0.9532293986636972,
+    "support": 222.0
+  },
+  "medium_residential": {
+    "precision": 0.9682539682539683,
+    "recall": 0.9242424242424242,
+    "f1-score": 0.9457364341085271,
+    "support": 198.0
+  },
+  "sparse_residential": {
+    "precision": 0.9846153846153847,
+    "recall": 0.96,
+    "f1-score": 0.9721518987341772,
+    "support": 200.0
+  },
+  "forest": {
+    "precision": 0.9639175257731959,
+    "recall": 0.9842105263157894,
+    "f1-score": 0.9739583333333334,
+    "support": 190.0
+  },
+  "parking_lot": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 218.0
+  },
+  "river": {
+    "precision": 0.9681818181818181,
+    "recall": 0.9594594594594594,
+    "f1-score": 0.9638009049773756,
+    "support": 222.0
+  },
+  "storage_tanks": {
+    "precision": 1.0,
+    "recall": 0.9952830188679245,
+    "f1-score": 0.9976359338061466,
+    "support": 212.0
+  },
+  "harbor": {
+    "precision": 0.9814814814814815,
+    "recall": 0.9814814814814815,
+    "f1-score": 0.9814814814814815,
+    "support": 216.0
+  },
+  "farmland": {
+    "precision": 0.9680365296803652,
+    "recall": 0.9906542056074766,
+    "f1-score": 0.9792147806004619,
+    "support": 214.0
+  },
+  "accuracy": 0.9777874564459931,
+  "macro avg": {
+    "precision": 0.9780300261920319,
+    "recall": 0.9776236633936204,
+    "f1-score": 0.9777274885515599,
+    "support": 2296.0
+  },
+  "weighted avg": {
+    "precision": 0.977876557438572,
+    "recall": 0.9777874564459931,
+    "f1-score": 0.9777351670169517,
+    "support": 2296.0
+  }
+}

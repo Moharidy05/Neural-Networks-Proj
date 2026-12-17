@@ -1,0 +1,169 @@
+{
+  "models": [
+    "model1_baseline",
+    "model1_resse",
+    "model2_multiscale",
+    "model3_densenet",
+    "model4_convmixer",
+    "resnet50"
+  ],
+  "buckets": [
+    "from_scratch",
+    "from_scratch",
+    "from_scratch",
+    "from_scratch",
+    "from_scratch",
+    "transfer_learning"
+  ],
+  "single_val_accs": {
+    "model1_baseline": 0.9804006968641115,
+    "model1_resse": 0.9821428571428571,
+    "model2_multiscale": 0.9777874564459931,
+    "model3_densenet": 0.9834494773519163,
+    "model4_convmixer": 0.9817073170731707,
+    "resnet50": 0.9869337979094077
+  },
+  "weights": {
+    "model1_baseline": 0.06761786375461884,
+    "model1_resse": 0.0030621398109644603,
+    "model2_multiscale": 0.19271684495850616,
+    "model3_densenet": 0.3110728775879028,
+    "model4_convmixer": 0.21561069871589103,
+    "resnet50": 0.20991957517211682
+  },
+  "ensemble_val_acc": 0.9886759581881533,
+  "from_scratch_only_val_acc": 0.9869337979094077,
+  "from_scratch_only_weights": {
+    "model1_baseline": 0.11678206309832764,
+    "model1_resse": 0.2518577011714393,
+    "model2_multiscale": 0.122228920504873,
+    "model3_densenet": 0.17676384047267021,
+    "model4_convmixer": 0.33236747475268996
+  },
+  "hard_classes": {
+    "medium_residential": {
+      "precision": 0.9789473684210527,
+      "recall": 0.9393939393939394,
+      "f1-score": 0.9587628865979382
+    },
+    "dense_residential": {
+      "precision": 0.9563318777292577,
+      "recall": 0.9864864864864865,
+      "f1-score": 0.9711751662971175
+    },
+    "sparse_residential": {
+      "precision": 0.9850746268656716,
+      "recall": 0.99,
+      "f1-score": 0.9875311720698254
+    },
+    "river": {
+      "precision": 0.9909502262443439,
+      "recall": 0.9864864864864865,
+      "f1-score": 0.9887133182844243
+    },
+    "beach": {
+      "precision": 0.995475113122172,
+      "recall": 1.0,
+      "f1-score": 0.9977324263038548
+    },
+    "harbor": {
+      "precision": 0.9953917050691244,
+      "recall": 1.0,
+      "f1-score": 0.9976905311778291
+    }
+  },
+  "classification_report": {
+    "baseball_field": {
+      "precision": 0.9945945945945946,
+      "recall": 1.0,
+      "f1-score": 0.997289972899729,
+      "support": 184.0
+    },
+    "beach": {
+      "precision": 0.995475113122172,
+      "recall": 1.0,
+      "f1-score": 0.9977324263038548,
+      "support": 220.0
+    },
+    "dense_residential": {
+      "precision": 0.9563318777292577,
+      "recall": 0.9864864864864865,
+      "f1-score": 0.9711751662971175,
+      "support": 222.0
+    },
+    "medium_residential": {
+      "precision": 0.9789473684210527,
+      "recall": 0.9393939393939394,
+      "f1-score": 0.9587628865979382,
+      "support": 198.0
+    },
+    "sparse_residential": {
+      "precision": 0.9850746268656716,
+      "recall": 0.99,
+      "f1-score": 0.9875311720698254,
+      "support": 200.0
+    },
+    "forest": {
+      "precision": 0.9841269841269841,
+      "recall": 0.9789473684210527,
+      "f1-score": 0.9815303430079155,
+      "support": 190.0
+    },
+    "parking_lot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 218.0
+    },
+    "river": {
+      "precision": 0.9909502262443439,
+      "recall": 0.9864864864864865,
+      "f1-score": 0.9887133182844243,
+      "support": 222.0
+    },
+    "storage_tanks": {
+      "precision": 1.0,
+      "recall": 0.9952830188679245,
+      "f1-score": 0.9976359338061466,
+      "support": 212.0
+    },
+    "harbor": {
+      "precision": 0.9953917050691244,
+      "recall": 1.0,
+      "f1-score": 0.9976905311778291,
+      "support": 216.0
+    },
+    "farmland": {
+      "precision": 0.9953271028037384,
+      "recall": 0.9953271028037384,
+      "f1-score": 0.9953271028037384,
+      "support": 214.0
+    },
+    "accuracy": 0.9886759581881533,
+    "macro avg": {
+      "precision": 0.9887472362706309,
+      "recall": 0.9883567638599662,
+      "f1-score": 0.9884898957498653,
+      "support": 2296.0
+    },
+    "weighted avg": {
+      "precision": 0.9887377164520833,
+      "recall": 0.9886759581881533,
+      "f1-score": 0.9886453642032558,
+      "support": 2296.0
+    }
+  },
+  "test_class_counts": {
+    "baseball_field": 100,
+    "beach": 100,
+    "dense_residential": 101,
+    "medium_residential": 101,
+    "sparse_residential": 100,
+    "forest": 99,
+    "parking_lot": 100,
+    "river": 97,
+    "storage_tanks": 101,
+    "harbor": 99,
+    "farmland": 102
+  }
+}

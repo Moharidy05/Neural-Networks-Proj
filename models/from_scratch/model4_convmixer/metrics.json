@@ -1,0 +1,20 @@
+{
+  "model_name": "model4_convmixer",
+  "bucket": "from_scratch",
+  "params": 2904685,
+  "epochs": 60,
+  "best_epoch": 60,
+  "best_source": "ema",
+  "batch_size": 32,
+  "grad_accum": 2,
+  "lr": 0.0015,
+  "single_val_acc": 0.9817073170731707,
+  "tta_val_acc": 0.9817073170731707,
+  "selected_val_acc": 0.9817073170731707,
+  "selected_mode": "8-view d4 tta",
+  "medium_residential_f1": 0.9396325459317585,
+  "dense_residential_f1": 0.9605263157894737,
+  "sparse_residential_f1": 0.985,
+  "river_f1": 0.9667405764966741,
+  "train_time_sec": 7371.8
+}

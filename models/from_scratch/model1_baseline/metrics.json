@@ -1,0 +1,20 @@
+{
+  "model_name": "model1_baseline",
+  "bucket": "from_scratch",
+  "params": 5114475,
+  "epochs": 55,
+  "best_epoch": 50,
+  "best_source": "raw",
+  "batch_size": 64,
+  "grad_accum": 1,
+  "lr": 0.0015,
+  "single_val_acc": 0.98,
+  "tta_val_acc": 0.9804006968641115,
+  "selected_val_acc": 0.9804006968641115,
+  "selected_mode": "8-view d4 tta",
+  "medium_residential_f1": 0.9270833333333334,
+  "dense_residential_f1": 0.945054945054945,
+  "sparse_residential_f1": 0.9826302729528535,
+  "river_f1": 0.9817351598173516,
+  "train_time_sec": 2830.0
+}

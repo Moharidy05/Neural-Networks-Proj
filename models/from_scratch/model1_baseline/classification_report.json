@@ -1,0 +1,81 @@
+{
+  "baseball_field": {
+    "precision": 0.9945652173913043,
+    "recall": 0.9945652173913043,
+    "f1-score": 0.9945652173913043,
+    "support": 184.0
+  },
+  "beach": {
+    "precision": 0.995475113122172,
+    "recall": 1.0,
+    "f1-score": 0.9977324263038548,
+    "support": 220.0
+  },
+  "dense_residential": {
+    "precision": 0.9227467811158798,
+    "recall": 0.9684684684684685,
+    "f1-score": 0.945054945054945,
+    "support": 222.0
+  },
+  "medium_residential": {
+    "precision": 0.956989247311828,
+    "recall": 0.898989898989899,
+    "f1-score": 0.9270833333333334,
+    "support": 198.0
+  },
+  "sparse_residential": {
+    "precision": 0.9753694581280788,
+    "recall": 0.99,
+    "f1-score": 0.9826302729528535,
+    "support": 200.0
+  },
+  "forest": {
+    "precision": 0.9946236559139785,
+    "recall": 0.9736842105263158,
+    "f1-score": 0.9840425531914894,
+    "support": 190.0
+  },
+  "parking_lot": {
+    "precision": 0.9954128440366973,
+    "recall": 0.9954128440366973,
+    "f1-score": 0.9954128440366973,
+    "support": 218.0
+  },
+  "river": {
+    "precision": 0.9953703703703703,
+    "recall": 0.9684684684684685,
+    "f1-score": 0.9817351598173516,
+    "support": 222.0
+  },
+  "storage_tanks": {
+    "precision": 0.9906103286384976,
+    "recall": 0.9952830188679245,
+    "f1-score": 0.9929411764705882,
+    "support": 212.0
+  },
+  "harbor": {
+    "precision": 0.9953703703703703,
+    "recall": 0.9953703703703703,
+    "f1-score": 0.9953703703703703,
+    "support": 216.0
+  },
+  "farmland": {
+    "precision": 0.9727272727272728,
+    "recall": 1.0,
+    "f1-score": 0.9861751152073732,
+    "support": 214.0
+  },
+  "accuracy": 0.9804006968641115,
+  "macro avg": {
+    "precision": 0.9808418781024045,
+    "recall": 0.980022045192677,
+    "f1-score": 0.9802494012845601,
+    "support": 2296.0
+  },
+  "weighted avg": {
+    "precision": 0.9806340661014098,
+    "recall": 0.9804006968641115,
+    "f1-score": 0.9803354446130637,
+    "support": 2296.0
+  }
+}

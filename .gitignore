@@ -1,0 +1,37 @@
+# dataset directories and raw images
+Data/
+data/
+test/
+*.jpg
+*.jpeg
+*.png
+
+# keep lightweight training curves, confusion matrices, and eda plots
+!outputs/plots/
+!outputs/plots/*.png
+!outputs/figures/
+!outputs/figures/eda/
+!outputs/figures/eda/*.png
+!models/**/confusion_matrix.png
+!models/**/curves.png
+
+# model checkpoints and numpy prediction arrays
+*.pth
+*.pt
+*.ckpt
+*.h5
+*.keras
+*.onnx
+*.npy
+*.npz
+outputs/checkpoints/
+outputs/predictions/
+
+# local environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

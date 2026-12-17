@@ -1,0 +1,20 @@
+{
+  "model_name": "resnet50",
+  "bucket": "transfer_learning",
+  "params": 23530571,
+  "epochs": 23,
+  "best_epoch": 21,
+  "best_source": "raw",
+  "batch_size": 32,
+  "grad_accum": 1,
+  "lr": 0.0001,
+  "single_val_acc": 0.9869337979094077,
+  "tta_val_acc": 0.9869337979094077,
+  "selected_val_acc": 0.9869337979094077,
+  "selected_mode": "8-view d4 tta",
+  "medium_residential_f1": 0.9487179487179487,
+  "dense_residential_f1": 0.9690265486725663,
+  "sparse_residential_f1": 0.98,
+  "river_f1": 0.9887133182844243,
+  "train_time_sec": 1350.0
+}

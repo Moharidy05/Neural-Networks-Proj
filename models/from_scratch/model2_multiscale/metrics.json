@@ -1,0 +1,20 @@
+{
+  "model_name": "model2_multiscale",
+  "bucket": "from_scratch",
+  "params": 2710603,
+  "epochs": 60,
+  "best_epoch": 49,
+  "best_source": "raw",
+  "batch_size": 64,
+  "grad_accum": 1,
+  "lr": 0.0015,
+  "single_val_acc": 0.9777874564459931,
+  "tta_val_acc": 0.9769163763066202,
+  "selected_val_acc": 0.9777874564459931,
+  "selected_mode": "single-view",
+  "medium_residential_f1": 0.9457364341085271,
+  "dense_residential_f1": 0.9532293986636972,
+  "sparse_residential_f1": 0.9721518987341772,
+  "river_f1": 0.9638009049773756,
+  "train_time_sec": 2376.9
+}
